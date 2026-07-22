@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -44,6 +45,17 @@ public class GlobalExceptionHandler {
                         .getDefaultMessage();
 
         return Result.error(message);
+
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public Result<String> handleNoResourceFound(NoResourceFoundException e){
+
+        log.debug("No static resource: {}", e.getMessage());
+
+        return Result.error(
+                e.getMessage()
+        );
 
     }
 

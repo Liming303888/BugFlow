@@ -40,7 +40,9 @@ public class WebConfig implements WebMvcConfigurer {
                         "/webjars/**",
                         "/swagger-resources/**",
                         "/v3/api-docs/**",
-                        "/swagger-ui/**"
+                        "/swagger-ui/**",
+                        "/favicon.ico",
+                        "/"
 
                 );
 
