@@ -44,6 +44,9 @@
         <el-divider />
         <h4>AI 智能分析</h4>
         <AIAnalysisPanel v-if="bug.id" :bug-id="bug.id" />
+        <el-divider />
+        <h4>AI测试建议</h4>
+        <AITestPanel v-if="bug.id" :bug-id="bug.id" />
       </el-card>
     </el-main>
   </el-container>
@@ -55,6 +58,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { getBugById, updateBugStatus } from '../api/bug'
 import AIAnalysisPanel from '../components/AIAnalysisPanel.vue'
+import AITestPanel from '../components/AITestPanel.vue'
 
 const route = useRoute()
 const router = useRouter()
