@@ -43,7 +43,7 @@
         <p>{{ bug.description || '无' }}</p>
         <el-divider />
         <h4>AI 智能分析</h4>
-        <AIAnalysisPanel :bug-id="bug.id" />
+        <AIAnalysisPanel v-if="bug.id" :bug-id="bug.id" />
       </el-card>
     </el-main>
   </el-container>
