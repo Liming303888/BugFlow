@@ -20,12 +20,12 @@ public class BugAnalysis {
     private String summary;
 
     @Column(columnDefinition = "TEXT")
-    private String rootCause;
-
-    @Column(columnDefinition = "TEXT")
     private String suggestion;
 
-    private String prioritySuggestion;
+    @Column(columnDefinition = "TEXT")
+    private String reason;
+
+    private String priority;
 
     private LocalDateTime createTime;
 
@@ -68,14 +68,6 @@ public class BugAnalysis {
         this.summary = summary;
     }
 
-    public String getRootCause() {
-        return rootCause;
-    }
-
-    public void setRootCause(String rootCause) {
-        this.rootCause = rootCause;
-    }
-
     public String getSuggestion() {
         return suggestion;
     }
@@ -84,12 +76,20 @@ public class BugAnalysis {
         this.suggestion = suggestion;
     }
 
-    public String getPrioritySuggestion() {
-        return prioritySuggestion;
+    public String getReason() {
+        return reason;
     }
 
-    public void setPrioritySuggestion(String prioritySuggestion) {
-        this.prioritySuggestion = prioritySuggestion;
+    public void setReason(String reason) {
+        this.reason = reason;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
     }
 
     public LocalDateTime getCreateTime() {

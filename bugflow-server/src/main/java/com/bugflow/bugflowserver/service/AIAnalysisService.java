@@ -6,12 +6,16 @@ import com.bugflow.bugflowserver.entity.Bug;
 import com.bugflow.bugflowserver.entity.BugAnalysis;
 import com.bugflow.bugflowserver.exception.BusinessException;
 import com.bugflow.bugflowserver.repository.BugAnalysisRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
 public class AIAnalysisService {
+
+    private static final Logger log = LoggerFactory.getLogger(AIAnalysisService.class);
 
     private final BugService bugService;
 
@@ -41,6 +45,7 @@ public class AIAnalysisService {
 
         try {
             String rawResult = deepSeekClient.analyze(prompt);
+            log.info("DeepSeek raw response:\n{}", rawResult);
             analysis.setRawResult(rawResult);
             analysis.setStatus("SUCCESS");
             parseResult(rawResult, analysis);
@@ -84,14 +89,14 @@ Bug类型：%s
 
     private void parseResult(String raw, BugAnalysis analysis) {
         String summary = extractSection(raw, "总结摘要", "Summary");
-        String rootCause = extractSection(raw, "根因分析", "Root Cause");
+        String reason = extractSection(raw, "根因分析", "Root Cause");
         String suggestion = extractSection(raw, "修复建议", "Suggestion");
-        String prioritySug = extractSection(raw, "优先级建议", "Priority Suggestion");
+        String priority = extractSection(raw, "优先级建议", "Priority Suggestion");
 
         analysis.setSummary(summary != null ? summary : raw.length() > 500 ? raw.substring(0, 500) : raw);
-        analysis.setRootCause(rootCause);
+        analysis.setReason(reason);
         analysis.setSuggestion(suggestion);
-        analysis.setPrioritySuggestion(prioritySug);
+        analysis.setPriority(priority);
     }
 
     private String extractSection(String text, String zhKey, String enKey) {

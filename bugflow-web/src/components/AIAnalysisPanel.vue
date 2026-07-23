@@ -44,22 +44,12 @@ const emit = defineEmits(['analysis-done'])
 const loading = ref(false)
 const analysis = ref(null)
 
-function mapAnalysis(data) {
-  if (!data) return null
-  return {
-    summary: data.summary,
-    reason: data.rootCause,
-    suggestion: data.suggestion,
-    priority: data.prioritySuggestion
-  }
-}
-
 async function handleAnalyze() {
   loading.value = true
   try {
     const res = await analyzeBug(props.bugId)
     if (res.code === 200) {
-      analysis.value = mapAnalysis(res.data)
+      analysis.value = res.data || {}
       ElMessage.success('AI分析完成')
       emit('analysis-done', res.data)
     } else {
@@ -76,7 +66,7 @@ async function fetchAnalysis() {
   try {
     const res = await getAnalysis(props.bugId)
     if (res.code === 200 && res.data) {
-      analysis.value = mapAnalysis(res.data)
+      analysis.value = res.data
     }
   } catch {
     // 没有分析结果，忽略
