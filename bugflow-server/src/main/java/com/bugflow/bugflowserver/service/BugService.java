@@ -191,11 +191,16 @@ public class BugService {
 
             case 已解决:
 
-                return newStatus == BugStatus.关闭;
+                return newStatus == BugStatus.关闭
+                        || newStatus == BugStatus.重新打开;
 
             case 关闭:
 
                 return false;
+
+            case 重新打开:
+
+                return newStatus == BugStatus.处理中;
 
             default:
 

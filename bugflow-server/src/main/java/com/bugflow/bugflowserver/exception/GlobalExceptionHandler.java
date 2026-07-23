@@ -1,4 +1,4 @@
-package com.bugflow.bugflowserver.exception;
+package com.bugflow.bugflowserver.exception;//全局异常捕获
 
 import com.bugflow.bugflowserver.common.Result;
 import org.slf4j.Logger;

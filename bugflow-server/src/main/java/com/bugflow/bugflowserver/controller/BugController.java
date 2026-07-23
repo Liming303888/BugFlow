@@ -209,15 +209,15 @@ public class BugController {
         String role =
                 jwtUtil.getRole(token);
 
-        if(
-                !role.equals("开发人员")
-                        &&
-                        !role.equals("管理员")
-        ){
+        Bug currentBug = bugService.findById(id);
 
-            return Result.error(
-                    "没有权限"
-            );
+        if(!isStatusTransitionAllowed(
+                role,
+                currentBug.getStatus(),
+                status
+        )){
+
+            return Result.error("没有权限");
 
         }
 
@@ -238,6 +238,42 @@ public class BugController {
         return Result.success(
                 bug
         );
+
+    }
+
+    private boolean isStatusTransitionAllowed(
+            String role,
+            BugStatus oldStatus,
+            BugStatus newStatus
+    ){
+
+        if(role.equals("管理员")){
+
+            return true;
+
+        }
+
+        if(role.equals("开发人员")){
+
+            return (oldStatus == BugStatus.待处理
+                            && newStatus == BugStatus.处理中)
+                    || (oldStatus == BugStatus.处理中
+                            && newStatus == BugStatus.已解决)
+                    || (oldStatus == BugStatus.重新打开
+                            && newStatus == BugStatus.处理中);
+
+        }
+
+        if(role.equals("测试人员")){
+
+            return (oldStatus == BugStatus.已解决
+                            && newStatus == BugStatus.关闭)
+                    || (oldStatus == BugStatus.已解决
+                            && newStatus == BugStatus.重新打开);
+
+        }
+
+        return false;
 
     }
 

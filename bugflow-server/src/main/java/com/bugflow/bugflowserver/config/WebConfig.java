@@ -1,4 +1,6 @@
-package com.bugflow.bugflowserver.config;
+package com.bugflow.bugflowserver.config;//注册拦截器  观察请求经过jwt
+//告诉 Spring：哪些请求需要经过 JWT 拦截器，哪些请求不用
+
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -32,9 +34,6 @@ public class WebConfig implements WebMvcConfigurer {
 
                         "/users/login",
 
-                        "/bugs",
-
-                        "/bugs/**",
 // Knife4j
                         "/doc.html",
                         "/webjars/**",

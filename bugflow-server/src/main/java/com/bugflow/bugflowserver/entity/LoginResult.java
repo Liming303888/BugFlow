@@ -1,5 +1,5 @@
 package com.bugflow.bugflowserver.entity;
-//登录返回结果
+//登录返回结果，json返回（测试
 
 public class LoginResult {
 

@@ -1,4 +1,4 @@
-package com.bugflow.bugflowserver.config;
+package com.bugflow.bugflowserver.config;//接口文档配置  测试接口
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

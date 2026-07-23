@@ -1,4 +1,5 @@
 package com.bugflow.bugflowserver.config;
+//Spring Security安全配置 登录安全规则  请求权限  CSRF关闭
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

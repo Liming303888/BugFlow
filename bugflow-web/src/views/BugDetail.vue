@@ -26,6 +26,18 @@
           <el-descriptions-item label="Bug类型">{{ bug.type || '无' }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{ bug.createTime || '无' }}</el-descriptions-item>
         </el-descriptions>
+        <div v-if="allowedActions.length > 0" style="margin-top:16px">
+          <el-button
+            v-for="act in allowedActions"
+            :key="act.target"
+            :type="act.type"
+            size="small"
+            style="margin-right:8px"
+            @click="handleStatusChange(act.target)"
+          >
+            {{ act.label }}
+          </el-button>
+        </div>
         <el-divider />
         <h4>描述</h4>
         <p>{{ bug.description || '无' }}</p>
@@ -38,7 +50,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { getBugById } from '../api/bug'
+import { getBugById, updateBugStatus } from '../api/bug'
 
 const route = useRoute()
 const router = useRouter()
@@ -59,6 +71,7 @@ async function fetchBug() {
     const res = await getBugById(route.params.id)
     if (res.code === 200) {
       bug.value = res.data || {}
+      updateAllowedActions()
     } else {
       ElMessage.error(res.message || '获取详情失败')
     }
@@ -69,8 +82,39 @@ async function fetchBug() {
   }
 }
 
+const actionMap = {
+  '待处理': [{ label: '开始处理', target: '处理中', type: 'primary' }],
+  '处理中': [{ label: '标记已解决', target: '已解决', type: 'success' }],
+  '已解决': [
+    { label: '关闭', target: '关闭', type: '' },
+    { label: '重新打开', target: '重新打开', type: 'warning' }
+  ],
+  '重新打开': [{ label: '继续处理', target: '处理中', type: 'primary' }],
+  '关闭': []
+}
+
+const allowedActions = ref([])
+
+function updateAllowedActions() {
+  allowedActions.value = actionMap[bug.value?.status] || []
+}
+
+async function handleStatusChange(targetStatus) {
+  try {
+    const res = await updateBugStatus(route.params.id, targetStatus)
+    if (res.code === 200) {
+      ElMessage.success('状态已更新')
+      await fetchBug()
+    } else {
+      ElMessage.error(res.message || '状态更新失败')
+    }
+  } catch {
+    ElMessage.error('状态更新失败')
+  }
+}
+
 function statusType(status) {
-  const map = { '待处理': 'info', '处理中': 'warning', '已解决': 'success', '关闭': '' }
+  const map = { '待处理': 'info', '处理中': 'warning', '已解决': 'success', '关闭': '', '重新打开': 'danger' }
   return map[status] || 'info'
 }
 

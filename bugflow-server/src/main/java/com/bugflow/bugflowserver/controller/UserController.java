@@ -3,11 +3,13 @@ package com.bugflow.bugflowserver.controller;
 import com.bugflow.bugflowserver.entity.LoginResult;
 import com.bugflow.bugflowserver.entity.RegisterResult;
 import com.bugflow.bugflowserver.entity.User;
+import com.bugflow.bugflowserver.entity.UserVO;
 import com.bugflow.bugflowserver.service.UserService;
 import com.bugflow.bugflowserver.utils.JwtUtil;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController//类注解
 @RequestMapping("/users")
@@ -30,9 +32,30 @@ public class UserController {
 
     // 查询所有用户
     @GetMapping
-    public List<User> getUsers(){
+    public List<UserVO> getUsers(
 
-        return userService.findAll();
+            @RequestHeader("token") String token
+
+    ){
+
+        String role =
+                jwtUtil.getRole(token);
+
+        if(!role.equals("管理员")){
+
+            return List.of();
+
+        }
+
+        return userService.findAll()
+                .stream()
+                .map(u -> new UserVO(
+                        u.getId(),
+                        u.getUsername(),
+                        u.getEmail(),
+                        u.getRole()
+                ))
+                .collect(Collectors.toList());
 
     }
 

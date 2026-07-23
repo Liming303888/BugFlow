@@ -8,5 +8,7 @@ public enum BugStatus {
 
     已解决,
 
-    关闭
+    关闭,
+
+    重新打开
 }
