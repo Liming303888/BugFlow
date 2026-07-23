@@ -41,6 +41,9 @@
         <el-divider />
         <h4>描述</h4>
         <p>{{ bug.description || '无' }}</p>
+        <el-divider />
+        <h4>AI 智能分析</h4>
+        <AIAnalysisPanel :bug-id="bug.id" />
       </el-card>
     </el-main>
   </el-container>
@@ -51,6 +54,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { getBugById, updateBugStatus } from '../api/bug'
+import AIAnalysisPanel from '../components/AIAnalysisPanel.vue'
 
 const route = useRoute()
 const router = useRouter()
