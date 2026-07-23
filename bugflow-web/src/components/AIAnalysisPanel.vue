@@ -14,14 +14,14 @@
       <el-collapse-item title="总结摘要" name="summary">
         <p style="margin:0;line-height:1.6">{{ analysis.summary || '无' }}</p>
       </el-collapse-item>
-      <el-collapse-item v-if="analysis.rootCause" title="根因分析" name="rootCause">
-        <p style="margin:0;line-height:1.6;white-space:pre-wrap">{{ analysis.rootCause }}</p>
+      <el-collapse-item v-if="analysis.reason" title="根因分析" name="reason">
+        <p style="margin:0;line-height:1.6;white-space:pre-wrap">{{ analysis.reason }}</p>
       </el-collapse-item>
       <el-collapse-item v-if="analysis.suggestion" title="修复建议" name="suggestion">
         <p style="margin:0;line-height:1.6;white-space:pre-wrap">{{ analysis.suggestion }}</p>
       </el-collapse-item>
-      <el-collapse-item v-if="analysis.prioritySuggestion" title="优先级建议" name="priority">
-        <p style="margin:0;line-height:1.6;white-space:pre-wrap">{{ analysis.prioritySuggestion }}</p>
+      <el-collapse-item v-if="analysis.priority" title="优先级建议" name="priority">
+        <p style="margin:0;line-height:1.6;white-space:pre-wrap">{{ analysis.priority }}</p>
       </el-collapse-item>
     </el-collapse>
 
@@ -44,12 +44,22 @@ const emit = defineEmits(['analysis-done'])
 const loading = ref(false)
 const analysis = ref(null)
 
+function mapAnalysis(data) {
+  if (!data) return null
+  return {
+    summary: data.summary,
+    reason: data.rootCause,
+    suggestion: data.suggestion,
+    priority: data.prioritySuggestion
+  }
+}
+
 async function handleAnalyze() {
   loading.value = true
   try {
     const res = await analyzeBug(props.bugId)
     if (res.code === 200) {
-      analysis.value = res.data || {}
+      analysis.value = mapAnalysis(res.data)
       ElMessage.success('AI分析完成')
       emit('analysis-done', res.data)
     } else {
@@ -66,7 +76,7 @@ async function fetchAnalysis() {
   try {
     const res = await getAnalysis(props.bugId)
     if (res.code === 200 && res.data) {
-      analysis.value = res.data
+      analysis.value = mapAnalysis(res.data)
     }
   } catch {
     // 没有分析结果，忽略
