@@ -110,7 +110,7 @@ Bug类型：%s
                 inSection = true;
                 continue;
             }
-            if (inSection && (line.startsWith("## ") || line.startsWith("### "))) {
+            if (inSection && line.startsWith("## ")) {
                 break;
             }
             if (inSection) {

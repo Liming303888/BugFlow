@@ -37,6 +37,9 @@ public class AITestController {
         }
 
         TestSuggestion result = aiTestService.generate(bugId);
+        if ("FAILED".equals(result.getStatus())) {
+            return Result.error("测试用例生成失败: " + (result.getRawResult() != null ? result.getRawResult() : "未知错误"));
+        }
         return Result.success(result);
     }
 

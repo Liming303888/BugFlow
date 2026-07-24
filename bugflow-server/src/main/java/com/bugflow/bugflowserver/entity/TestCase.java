@@ -13,8 +13,10 @@ public class TestCase {
 
     private Long bugId;
 
+    @Column(columnDefinition = "TEXT")
     private String caseName;
 
+    @Column(columnDefinition = "TEXT")
     private String precondition;
 
     @Column(columnDefinition = "TEXT")

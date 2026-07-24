@@ -106,7 +106,7 @@ public class AITestService {
                 inSection = true;
                 continue;
             }
-            if (inSection && (line.startsWith("## ") || line.startsWith("### "))) {
+            if (inSection && line.startsWith("## ")) {
                 break;
             }
             if (inSection) {

@@ -17,3 +17,5 @@ target/
 
 # Maven
 log/
+
+runboot.bat

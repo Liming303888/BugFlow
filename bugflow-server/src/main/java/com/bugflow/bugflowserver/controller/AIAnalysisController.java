@@ -38,6 +38,9 @@ public class AIAnalysisController {
         }
 
         BugAnalysis result = aiAnalysisService.analyze(bugId);
+        if ("FAILED".equals(result.getStatus())) {
+            return Result.error("AI分析失败: " + (result.getRawResult() != null ? result.getRawResult() : "未知错误"));
+        }
         return Result.success(result);
     }
 
