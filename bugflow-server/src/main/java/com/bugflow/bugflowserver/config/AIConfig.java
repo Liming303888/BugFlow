@@ -9,7 +9,7 @@ public class AIConfig {
 
     private String apiKey = "";
 
-    private String model = "deepseek-chat";
+    private String model = "deepseek-v4-flash";
 
     private String baseUrl = "https://api.deepseek.com";
 
