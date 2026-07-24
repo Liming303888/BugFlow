@@ -7,3 +7,7 @@ export function generateTestSuggestion(id) {
 export function getTestSuggestion(id) {
   return request.get(`/api/ai/test-suggestion/${id}`)
 }
+
+export function saveTestCase(data) {
+  return request.post('/api/test-case', data)
+}
