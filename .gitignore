@@ -17,3 +17,6 @@ target/
 
 # Maven
 log/
+
+# 启动脚本（内嵌真实 DEEPSEEK_KEY，禁止提交）
+runboot.bat
